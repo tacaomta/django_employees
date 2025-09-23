@@ -1,0 +1,40 @@
+{% extends 'employees/base.html'%}
+{% block content %}
+<h3 class="mt-5">Employees List</h3>
+<p style="text-align: right;">
+    <a class="btn btn-primary" href="#" role="button"><i class="fa fa-plus" aria-hidden="true"></i> Add a new
+        employees</a>
+</p>
+<table class="table table-hover mt-1">
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Date of birth</th>
+            <th scope="col">Email</th>
+            <th scope="col">Department</th>
+            <th style="width: 250px;" scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+    {% for emp in emps %}
+    <tr>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.birthdate }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department.name }}</td>
+        <td>
+            <a class="btn btn-outline-info btn-sm" href="{{ emp.get_absolute_url }}" role="button"><i class="fa fa-info"
+                    aria-hidden="true"></i>
+                Detail</a>
+            <a class="btn btn-outline-warning btn-sm" href="#" role="button"><i class="fa fa-pencil"
+                    aria-hidden="true"></i>
+                Edit</a>
+            <a class="btn btn-outline-danger btn-sm" href="#" role="button"><i class="fa fa-trash-o"
+                    aria-hidden="true"></i>
+                Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
