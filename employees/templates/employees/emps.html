@@ -2,7 +2,9 @@
 {% block content %}
 <h3 class="mt-5">Employees List</h3>
 <p style="text-align: right;">
-    <a class="btn btn-primary" href="#" role="button"><i class="fa fa-plus" aria-hidden="true"></i> Add a new
+    <a class="btn btn-primary" href="{% url 'employees-create' %}" role="button"><i class="fa fa-plus"
+            aria-hidden="true"></i>
+        Add a new
         employees</a>
 </p>
 <table class="table table-hover mt-1">
@@ -19,22 +21,56 @@
     {% for emp in emps %}
     <tr>
         <td>{{ emp.name }}</td>
-        <td>{{ emp.birthdate }}</td>
-        <td>{{ emp.email }}</td>
+        <td>
+            {% if emp.birthdate %}
+            {{ emp.birthdate|date:'d-m-Y' }}
+            {% else %}
+            <span class="text-muted">Chưa có thông tin</span>
+            {% endif %}
+
+        </td>
+        <td>
+            {% if emp.email %}
+            {{ emp.email }}
+            {% else %}
+            <span class="text-muted">Chưa có thông tin</span>
+            {% endif %}
+        </td>
         <td>{{ emp.department.name }}</td>
         <td>
             <a class="btn btn-outline-info btn-sm" href="{{ emp.get_absolute_url }}" role="button"><i class="fa fa-info"
                     aria-hidden="true"></i>
                 Detail</a>
-            <a class="btn btn-outline-warning btn-sm" href="#" role="button"><i class="fa fa-pencil"
-                    aria-hidden="true"></i>
+            <a class="btn btn-outline-warning btn-sm" href="{% url 'employees-update' emp.id %}" role="button"><i
+                    class="fa fa-pencil" aria-hidden="true"></i>
                 Edit</a>
-            <a class="btn btn-outline-danger btn-sm" href="#" role="button"><i class="fa fa-trash-o"
-                    aria-hidden="true"></i>
+            <a class="btn btn-outline-danger btn-sm" href="{% url 'employees-delete' emp.id %}" role="button"><i
+                    class="fa fa-trash-o" aria-hidden="true"></i>
                 Delete</a>
         </td>
     </tr>
     {% endfor %}
     </tbody>
 </table>
-{% endblock %}
+
+{% if page_obj %}
+{% if page_obj.has_previous %}
+<a href="?page=1" class="btn btn-outline-info btn-sm">First</a>
+<a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline-info btn-sm">Previous</a>
+{% endif %}
+
+{% for num in page_obj.paginator.page_range %}
+{% if page_obj.number == num %}
+<a href="?page={{ num }}" class="btn btn-primary btn-sm">{{ num }}</a>
+{% elif page_obj.number|add:'-3' < num and num < page_obj.number|add:'3' %} <a href="?page={{num}}"
+    class="btn btn-outline-info btn-sm">{{ num }}</a>
+    {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline-info btn-sm">Next</a>
+    <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-outline-info btn-sm">Last</a>
+    {% endif %}
+
+    {% endif %}
+    {% endblock %}
